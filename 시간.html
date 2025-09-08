@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>초미세 단위 시간 흐름 시뮬레이터</title>
+  <style>
+    body {
+      background: black;
+      color: lime;
+      font-family: monospace;
+      text-align: center;
+      padding-top: 100px;
+    }
+    #time {
+      font-size: 3em;
+    }
+  </style>
+</head>
+<body>
+  <h1>시간 흐름 보기</h1>
+  <div id="time">0.0000000000000000</div>
+
+  <script>
+    let time = 0n; // BigInt로 정밀하게 처리
+    const step = 1n; // 10^-16 초 단위
+    
+    function update() {
+      time += step;
+      // 소수점 아래 16자리로 맞춰서 표시
+      let str = "0." + time.toString().padStart(16, "0");
+      document.getElementById("time").textContent = str;
+      requestAnimationFrame(update); // 가능한 빠르게 갱신
+    }
+
+    update();
+  </script>
+</body>
+</html>
